@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<title>分数のことば</title>
+<style>
+:root{--bg:#DCE8E2;--ink:#22312A;--sub:#55665D;--line:#B9CAC1;--basil:#1F6B45;--basil-d:#154D31;--basil-l:#E3F1E9;--tomato:#C93A22;--tomato-l:#FCE9E4;--cheese:#F7C843;--crust:#B96A24;--gold-l:#FFF2C6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans CJK JP","Noto Sans JP",sans-serif;font-size:18px;line-height:1.6;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #1C5FA8;outline-offset:2px}
+rt{font-size:.5em;font-weight:400}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;gap:6px;background:var(--basil-d);color:#fff;padding:6px 12px 0;flex:none}
+h1{font-size:19px;margin:0 10px 6px 2px;align-self:center;white-space:nowrap}
+#tabs{display:flex;gap:4px;flex:1}
+#tabs button{flex:1;min-height:46px;border-radius:10px 10px 0 0;font-weight:700;font-size:16px;white-space:nowrap;background:rgba(255,255,255,.13)}
+#tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:12px;padding:12px}
+.card{background:#fff;border-radius:14px;min-width:0;min-height:0}
+#left{display:flex;flex-direction:column;padding:12px 14px}
+#fig{flex:1;min-height:200px;position:relative;overflow:hidden}
+#fig svg{position:absolute;inset:0;width:100%;height:100%}
+#ctl{flex:none;display:grid;grid-template-columns:64px 1fr 64px;gap:8px;align-items:center;text-align:center;margin-top:8px}
+#ctl button{height:54px;border-radius:12px;background:var(--basil);color:#fff;font-size:28px;font-weight:700;line-height:1}
+#ctl button:active{background:var(--basil-d)}#ctl button[disabled]{background:#A9B8B0}
+#ctl .d{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:8px;font-size:16px}
+#ctl .d button{height:42px;width:52px;font-size:20px;background:#fff;color:var(--basil);border:2px solid var(--line)}
+#ctl .d button[aria-pressed=true]{background:var(--basil-l);border-color:var(--basil)}
+#right{display:flex;flex-direction:column;padding:14px 18px;gap:10px;overflow:auto}
+#right h2{margin:0;font-size:22px;line-height:1.55}
+.ch{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
+.ch button{min-height:72px;border-radius:12px;border:3px solid var(--basil);font-size:23px;font-weight:700;color:var(--basil-d);line-height:1.3}
+.ch button:active{background:var(--basil-l)}
+.ch button.ok{background:var(--cheese);border-color:#7A5200;color:var(--ink)}
+.ch button[disabled]:not(.ok){border-color:var(--line);color:#7d8c84}
+.ch.done button{min-height:58px}
+.ch .f{font-size:29px}.live .f{font-size:22px;margin:0 2px}
+.word{border-radius:12px;background:var(--gold-l);padding:10px 16px}
+.word h3{margin:0;font-size:28px;line-height:1.5}.word p{margin:2px 0 0;font-size:20px;font-weight:700}
+#right p{margin:0}
+.live{border-radius:12px;background:var(--basil-l);padding:8px 14px;min-height:62px;display:flex;align-items:center}
+.live.ng{background:var(--tomato-l)}.live.ok{background:var(--gold-l)}
+.live>div{flex:1}
+.nav{display:flex;gap:10px;margin-top:auto;padding:6px 0 2px;position:sticky;bottom:-14px;background:#fff}
+.btn{flex:1;min-height:54px;border-radius:12px;background:var(--basil);color:#fff;font-weight:700;font-size:20px;text-align:center}
+.btn.sub{flex:0 0 34%;background:#fff;color:var(--basil);border:2px solid var(--basil)}
+.btn:active{opacity:.85}
+.f{display:inline-flex;align-items:center;gap:.14em;vertical-align:middle;font-weight:700;line-height:1.08}
+.f .fr{display:inline-flex;flex-direction:column;align-items:center;font-size:.86em}
+.f .fr>span{padding:0 .18em;min-width:1.1em;text-align:center}.f .fr>span:first-child{border-bottom:.09em solid}
+.f .w{font-size:1.18em}
+.big{font-size:44px}
+.parts{display:flex;align-items:center;gap:16px}.parts .f{font-size:62px}.parts div{line-height:2.1}
+#dots{display:flex;gap:5px}#dots i{flex:1;height:24px;border-radius:6px;background:#EDF2EF;font-style:normal;font-size:16px;font-weight:700;line-height:24px;text-align:center}
+#dots .now{box-shadow:inset 0 0 0 2px var(--basil)}#dots .o{background:var(--gold-l);color:#7A5200}#dots .t{background:var(--tomato-l);color:var(--tomato)}
+table{border-collapse:collapse;width:100%}td{border-top:2px solid var(--line);padding:7px 8px;font-size:17px;line-height:1.45}tr:first-child td{border-top:0}
+td:first-child{font-weight:700;font-size:21px;white-space:nowrap}tr.on td{background:var(--gold-l)}td .f{font-size:25px;margin-right:8px}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;grid-template-columns:1fr 1fr}li{border:2px solid var(--line);border-radius:10px;padding:3px 8px;font-size:15px;line-height:1.35}li .f{font-size:19px}
+svg text{fill:var(--ink);font-weight:700}
+.c{fill:var(--crust);stroke:#fff;stroke-width:3}.h{fill:var(--cheese);stroke:#fff;stroke-width:2}.s{fill:var(--tomato)}
+.wh .c{stroke:var(--crust);stroke-width:1}.wh .h{stroke:var(--cheese);stroke-width:1.5}
+.tp{fill:var(--cheese);stroke:#fff;stroke-width:3}.wh .tp,.tp.wh{stroke:var(--cheese);stroke-width:1}
+.pl{fill:#F1F5F3;stroke:#8FA59A;stroke-width:2}.sl{fill:none;stroke:#9DB1A6;stroke-width:1.6;stroke-dasharray:5 4}
+.new{animation:pop .5s}@keyframes pop{from{opacity:0}50%{opacity:1}75%{opacity:.35}to{opacity:1}}
+@media (min-width:900px) and (max-height:700px){main{padding:8px;gap:8px}#left{padding:8px 12px}#right{padding:9px 14px;gap:7px}#right h2{font-size:20px;line-height:1.45}
+ .word{padding:5px 14px}.word h3{font-size:24px}.word p{font-size:18px}body{font-size:17px;line-height:1.5}.live{min-height:54px;padding:5px 12px}.ch button{min-height:60px}.ch.done button{min-height:50px}.btn{min-height:48px}#ctl button{height:48px}.parts .f{font-size:52px}td{padding:4px 8px}}
+@media (max-width:899px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.35fr)}#tabs button{font-size:14px}h1{display:none}}
+@media (max-width:699px){#app{height:auto;min-height:100dvh}header{padding:6px 6px 0}#tabs{flex-wrap:wrap}#tabs button{flex:1 0 23%;min-height:40px;border-radius:8px}main{display:flex;flex-direction:column;padding:8px}#fig{flex:none;height:300px}}
+@media (prefers-reduced-motion:reduce){.new{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"><header><h1>分数のことば</h1><div id="tabs" role="tablist"></div></header>
+<main><section id="left" class="card"><div id="fig"></div><div id="ctl"></div></section><section id="right" class="card" aria-live="polite"></section></main></div>
+<script>
+"use strict";
+/* 先生用メモ：URLの最後に下の文字をつけると、その画面から始まります（ロイロのWebカード用）
+   #1 分母と分子  #2 真分数  #3 1と等しい分数  #4 仮分数  #5 帯分数  #6 まとめ  #mondai 問題 */
+const $=s=>document.querySelector(s),ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[ri(0,a.length-1)];
+const mixup=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const ruby=(k,y)=>`<ruby>${k}<rt>${y}</rt></ruby>`;
+const SIN=ruby('真分数','しんぶんすう'),KA=ruby('仮分数','かぶんすう'),TAI=ruby('帯分数','たいぶんすう'),BO=ruby('分母','ぶんぼ'),SI=ruby('分子','ぶんし');
+const F=(n,d)=>`<span class="f" role="img" aria-label="${d}分の${n}"><span class="fr"><span>${n}</span><span>${d}</span></span></span>`;
+const M=(w,n,d)=>!n?`<span class="f"><span class="w">${w}</span></span>`:!w?F(n,d):`<span class="f" role="img" aria-label="${w}と${d}分の${n}"><span class="w">${w}</span><span class="fr"><span>${n}</span><span>${d}</span></span></span>`;
+const mix=(n,d)=>M(Math.floor(n/d),n%d,d);
+
+/* ── 説明のページ ── lo,hi:分数を動かせるはんい */
+const PAGES=[
+ {tab:'分母と分子',n:3,d:4,cols:1,q:`ピザ1まいを 4等分した、3こ分。<br>どう書くかな？`,ch:[F(3,4),F(4,3)],a:0,
+  lo:d=>1,hi:d=>d-1,ds:[3,4,5,6],
+  ex:(n,d)=>`<div class="parts">${F(n,d)}<div>← ${SI}：その <b>${n}こ分</b><br>← ${BO}：1を <b>${d}等分</b></div></div>`,
+  live:(n,d)=>`${F(n,d)} は、${F(1,d)} の <b>${n}こ分</b>。`},
+ {tab:'真分数',n:3,d:4,cols:1,q:`${F(3,4)} まいは、1まいと くらべると？`,ch:['小さい','同じ','大きい'],a:0,
+  lo:d=>1,hi:d=>d-1,ds:[3,4,5,6],w:SIN,def:'分子が 分母より 小さい分数',
+  ex:()=>`<p>1より 小さい分数だよ。</p>`,
+  live:(n,d)=>n===d-1?`${F(n,d)} は 真分数。もう1こ ふえたら、どうなる？`:`${F(n,d)} は 真分数。${n} は ${d} より 小さい。`},
+ {tab:'1と等しい',n:4,d:4,cols:1,q:`${F(3,4)} に もう1こ のせて ${F(4,4)}。<br>1まいと くらべると？`,ch:['小さい','同じ','大きい'],a:1,
+  lo:d=>d,hi:d=>d,ds:[2,3,4,5,6],w:KA,def:'分子と 分母が 同じ分数も、仮分数',
+  ex:()=>`<p>ぴったり 1まい。1と 等しい分数だよ。<br>1より 小さくないから、真分数では ないね。</p>`,
+  live:(n,d)=>`${F(d,d)} ＝ 1　　何等分しても、ぜんぶ あつめれば 1。`},
+ {tab:'仮分数',n:5,d:4,cols:2,q:`さらに 1こ ふえた。${F(1,4)} が 5こ。<br>どう書くかな？`,ch:[F(5,4),F(5,8)],a:0,
+  no:`2まいで 8こに 見えるけれど、もとに するのは「1まい」。1まいを 4等分しているから、分母は 4。`,
+  lo:d=>d,hi:d=>2*d,ds:[3,4,5,6],w:KA,def:'分子と 分母が 同じか、分子が 分母より 大きい分数',
+  ex:()=>`<p>1と 等しいか、1より 大きい分数だよ。</p>`,
+  live:(n,d)=>n%d===0?`${F(n,d)} は 仮分数。ぴったり ${n/d}まい だから、整数の ${n/d} と 等しい。`:`${F(n,d)} は 仮分数。${n} は ${d} より 大きい。`},
+ {tab:'帯分数',n:5,d:4,cols:2,mixed:true,q:`${F(5,4)} まいを、「1まいと、あと どれだけ」で 言うと？`,ch:[`1まいと ${F(1,4)}`,`1まいと ${F(5,4)}`],a:0,
+  no:`5こから、1まい分の 4こを とると、のこりは 1こ だね。`,
+  lo:d=>d+1,hi:d=>2*d-1,ds:[3,4,5,6],w:TAI,def:'整数と 真分数が あわさった分数',
+  ex:(n,d)=>`<p>${M(1,n-d,d)} は「一と ${'〇一二三四五六'[d]}分の${'〇一二三四五六'[n-d]}」と 読むよ。1より 大きい分数だね。</p>`,
+  live:(n,d)=>`${F(n,d)} ＝ ${M(1,n-d,d)}　　書き方は ちがうけれど、大きさは 同じ。`},
+ {tab:'まとめ',n:3,d:4,cols:2,line:true,lo:d=>1,hi:d=>2*d,ds:[3,4,5,6]}];
+const N=PAGES.length,SET=10;
+const S={p:0,n:3,d:4,ans:null,Q:null,log:[],miss:[],set:[],bad:[],end:false,prev:0};
+
+/* ── 図（上がピザ、下がテープ） ── */
+const pt=(r,a)=>(r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2);
+const wedge=(r,d)=>{const a=-Math.PI/2,b=a+2*Math.PI/d;return `M0 0L${pt(r,a)}A${r} ${r} 0 0 1 ${pt(r,b)}Z`};
+function draw({n,d,cols,mixed,line,only,from=0}){
+  const el=$('#fig'),W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+  const th=only==='tape'?84:Math.min(62,H*.15),low=only==='pizza'?0:th+34+(line?92:0),up=only==='tape'?(H-low)/2:H-low;let h='';
+  const w=Math.floor(n/d),isW=i=>mixed&&i<w*d;
+  if(only!=='tape'){const R=Math.min((W-10)/cols/2-9,up/2-12);
+    for(let c=0;c<cols;c++){const x=W/2+(c-(cols-1)/2)*(2*R+18),y=up/2;h+=`<circle class="pl" cx="${x}" cy="${y}" r="${R+4}"/>`;
+      for(let k=0;k<d;k++){const i=c*d+k,t=`transform="translate(${x},${y}) rotate(${k*360/d})"`;
+        h+=i>=n?`<path class="sl" d="${wedge(R,d)}" ${t}/>`:`<g ${t} class="${isW(i)?'wh':''}${i>=from?' new':''}"><path class="c" d="${wedge(R,d)}"/><path class="h" d="${wedge(R*.87,d)}"/><circle class="s" cx="${pt(R*.6,-Math.PI/2+Math.PI/d).split(' ')[0]}" cy="${pt(R*.6,-Math.PI/2+Math.PI/d).split(' ')[1]}" r="${Math.min(R*.13,R*.6*Math.sin(Math.PI/d)*.5)}"/></g>`}}}
+  if(only!=='pizza'){const x0=14,U=(W-28)/cols,y=up+2;
+    for(let c=0;c<cols;c++){h+=`<rect class="pl" x="${x0+c*U}" y="${y}" width="${U}" height="${th}"/>`;
+      for(let k=0;k<d;k++){const i=c*d+k,x=x0+c*U+k*U/d;h+=i<n?`<rect class="tp${isW(i)?' wh':''}${i>=from?' new':''}" x="${x+(isW(i)?0:1)}" y="${y+1}" width="${U/d-(isW(i)?0:2)}" height="${th-2}"/>`:`<rect class="sl" x="${x}" y="${y}" width="${U/d}" height="${th}"/>`}}
+    for(let c=0;c<=cols;c++)h+=`<text x="${x0+c*U}" y="${y+th+22}" font-size="18" text-anchor="${c===cols?'end':'middle'}">${c}</text><line x1="${x0+c*U}" x2="${x0+c*U}" y1="${y-5}" y2="${y+th+5}" stroke="#22312A" stroke-width="3"/>`;
+    if(line){const b=(x1,x2,yy,f,t)=>`<rect x="${x1}" y="${yy}" width="${x2-x1}" height="26" rx="6" fill="${f}"/><text x="${(x1+x2)/2}" y="${yy+19}" font-size="16" text-anchor="middle">${t}</text>`,yy=y+th+34;
+      h+=b(x0,x0+U-U/d*.35,yy,'#CFE6D8','真分数（1より 小さい）')+b(x0+U-3,x0+2*U,yy,'#FBDDA0','仮分数（1と 等しい・大きい）')+b(x0+U+U/d*.35,x0+2*U,yy+30,'#F6C9BE','帯分数（1より 大きい）')}}
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="分数の図">${h}</svg>`}
+
+/* ── 説明ページ ── */
+function page(){const P=PAGES[S.p],open=S.ans!==null||!P.q,{n,d}=S;
+  const before=S.p===2&&!open?3:S.p===3&&!open?5:n;
+  draw({n:before,d,cols:P.cols,mixed:P.mixed&&open,line:P.line,from:Math.min(S.prev,before)});S.prev=before;
+  const c=$('#ctl');c.style.display=open?'':'none';
+  const fix=P.lo(d)===P.hi(d);
+  c.innerHTML=(fix?'':`<button data-n="-1" ${n<=P.lo(d)?'disabled':''} aria-label="1こ へらす">−</button><div>${F(1,d)} の <b style="font-size:26px">${n}</b> こ分</div><button data-n="1" ${n>=P.hi(d)?'disabled':''} aria-label="1こ ふやす">＋</button>`)+
+   `<div class="d">1まいを ${P.ds.map(x=>`<button data-d="${x}" aria-pressed="${x===d}">${x}</button>`).join('')} 等分</div>`;
+  let h='';
+  if(P.q){h=`<h2>${P.q}</h2><div class="ch ${open?'done':''}">${P.ch.map((t,i)=>`<button data-c="${i}" ${open?'disabled':''} class="${open&&i===P.a?'ok':''}">${t}</button>`).join('')}</div>`;
+    if(!open)h+=`<p style="color:var(--sub)">まず 予想して えらぼう。まちがえても だいじょうぶ。</p>`;
+    else h+=(S.ans!==P.a?`<div class="live ng"><div>${P.no||'図で たしかめよう。'}</div></div>`:'')+(P.w?`<div class="word"><h3>${P.w}</h3><p>${P.def}</p></div>`:'')+P.ex(n,d)+`<div class="live"><div>${P.live(n,d)}</div></div>`}
+  else{const k=n<d?0:n===d||n%d===0?1:2,on=[n<d,n>=d,n>d&&n%d!==0];
+    h=`<h2>＋ と − で 動かそう。<br>1を こえると、名前は どう かわる？</h2><table>
+     <tr class="${on[0]?'on':''}"><td>${SIN}</td><td>${on[0]?F(n,d):''}分子が 分母より 小さい</td></tr>
+     <tr class="${on[1]?'on':''}"><td>${KA}</td><td>${on[1]?F(n,d):''}分子と 分母が 同じか、分子が 大きい</td></tr>
+     <tr class="${on[2]?'on':''}"><td>${TAI}</td><td>${on[2]?mix(n,d):''}整数と 真分数が あわさっている</td></tr></table>
+     <div class="live"><div>${k===0?'1より 小さいから、真分数だけ。':k===1?`整数の ${n/d} と 等しい。仮分数で 書けるね。`:'同じ大きさを、仮分数でも 帯分数でも 書ける。'}</div></div>`}
+  h+=`<div class="nav">${S.p?'<button class="btn sub" data-go="-1">もどる</button>':''}${open?`<button class="btn" data-go="1">${S.p===N-1?'問題に ちょうせん':'つぎへ'}</button>`:''}</div>`;
+  $('#right').innerHTML=h}
+
+/* ── 問題 ── */
+const NAMES=[SIN,KA,TAI];
+function kind(k){const d=ri(3,9);let x,why,n;
+  if(k===0){n=ri(1,d-1);x=F(n,d);why=`${n} は ${d} より 小さい。1より 小さいから 真分数。`}
+  else if(k===1){n=ri(d+1,2*d-1);x=F(n,d);why=`${n} は ${d} より 大きい。1より 大きいから 仮分数。`}
+  else if(k===3){n=d;x=F(d,d);why=`分子と 分母が 同じ。1と 等しいから 仮分数。`}
+  else{n=d+ri(1,d-1);x=mix(n,d);why=`整数の 1と 真分数の ${F(n-d,d)} が あわさっているから 帯分数。`}
+  return{q:`<span class="big">${x}</span>　どの なかま？`,s:x,ch:NAMES,a:k===3?1:k,why,hint:k===2?'整数が ついているね。':'分子と 分母を 見くらべよう。1と くらべると？',can:true,fig:{n,d,cols:n>d?2:1,mixed:k===2}}}
+function read(m,only){const d=ri(3,6),n=d+ri(1,d-1);
+  const c=m?[mix(n,d),M(2,n-d,d),M(1,d-(n-d)===n-d?(n-d)%(d-1)+1:d-(n-d),d)]:[F(n,d),F(n,2*d),F(d,n)];const o=mixup([0,1,2]);
+  return{q:`${only==='tape'?'黄色い テープは 何m？（0から 1までが 1m）':'ピザは 何まい？'}<br>${m?TAI:KA}で 答えよう。`,s:'図を '+(m?'帯分数':'仮分数')+'で 書く',ch:o.map(i=>c[i]),a:o.indexOf(0),show:true,
+   hint:m?`まるごとは 1つ。のこりは ${F(1,d)} が 何こ？`:`1つを ${d}等分しているから、1こは ${F(1,d)}。それが 何こ？`,why:m?`1と、${F(1,d)} が ${n-d}こで ${mix(n,d)}。`:`${F(1,d)} が ${n}こで ${F(n,d)}。`,fig:{n,d,cols:2,mixed:m,only}}}
+function choose4(t){const d=ri(4,8);let c,q,why,hint,n;
+  if(t===0){n=ri(2,d-1);c=[F(n,d),F(d,d),F(d+1,d),M(1,1,d)];q='1より 小さい分数は どれ？';why=`${F(n,d)} は 分子が 分母より 小さい、真分数。`;hint='真分数を さがそう。'}
+  else if(t===1){n=d;c=[F(d,d),F(d-1,d),F(d+1,d),F(1,d)];q='1と 等しい分数は どれ？';why=`${F(d,d)} は ${F(1,d)} が ${d}こで、ぴったり 1。`;hint=`${F(1,d)} が 何こで 1に なる？`}
+  else{n=d+2;c=[F(d+2,d),F(d-1,d),M(1,2,d),F(2,d)];q=`${KA}は どれ？`;why=`${F(d+2,d)} は 分子が 分母より 大きいから 仮分数。`;hint='分子と 分母が 同じか、分子が 大きいもの。'}
+  const o=mixup([0,1,2,3]);return{q,s:q,ch:o.map(i=>c[i]),a:o.indexOf(0),why,hint,fig:{n,d,cols:n>d?2:1}}}
+const TF=()=>{const d=ri(3,6),r=ri(1,d-1);return mixup([
+  [`${F(d,d)} は 真分数である。`,1,`${F(d,d)} は 1と 等しいから 仮分数。`,{n:d,d,cols:1}],
+  [`${F(d+r,d)} と ${M(1,r,d)} は 同じ大きさ。`,0,`どちらも ${F(1,d)} が ${d+r}こ分。書き方が ちがうだけ。`,{n:d+r,d,cols:2,mixed:true}],
+  [`分母が ${d} の 真分数は、ぜんぶで ${d-1}こ ある。`,0,`${F(1,d)} から ${F(d-1,d)} まで。${F(d,d)} に なると 真分数では ない。`,{n:d-1,d,cols:1}],
+  [`帯分数は、1より 小さい分数である。`,1,`整数の 1や 2が ついているから、1より 大きい。`,{n:d+r,d,cols:2,mixed:true}],
+  [`${M(1,d+1,d)} は、帯分数の 正しい書き方である。`,1,`${F(d+1,d)} は 仮分数。帯分数は 整数と 真分数で 書くから ${M(2,1,d)}。`,{n:2*d+1,d,cols:3,mixed:true}]]).slice(0,2)
+  .map(([q,a,why,fig])=>({q:`<small>正しければ ○、まちがいなら ×</small><br>${q}`,s:q,ch:['○','×'],a,why,fig}))};
+function newSet(){const t=TF(),u=mixup([0,1,2]);
+  S.set=[...mixup([0,1,2]).slice(0,2).map(kind),read(false,'pizza'),kind(3),choose4(u[0]),read(true,'pizza'),t[0],read(Math.random()<.5,'tape'),choose4(u[1]),t[1]];
+  S.log=[];S.miss=[];S.end=false;S.bad=[];S.ok=false;S.shown=false}
+function quiz(){$('#ctl').style.display='none';const i=S.i,Q=S.set[i],R=$('#right');
+  const dots=`<div id="dots">${S.set.map((_,k)=>{const r=S.log[k];return `<i class="${r||(k===i&&!S.end?'now':'')}">${r==='o'?'○':r==='t'?'△':''}</i>`}).join('')}</div>`;
+  if(S.end){const o=S.log.filter(x=>x==='o').length;draw({n:7,d:4,cols:2,line:true,from:99});
+    R.innerHTML=`${dots}<h2>${SET}問 おわり！　1回で ○ ${o}問</h2>${S.miss.length?`<ul>${S.miss.map(q=>`<li>${q.s}　→　${q.ch[q.a]}</li>`).join('')}</ul>`:''}
+     <div class="word"><p>「仮分数って 何？」と 3年生に 聞かれたら、どう 答える？</p></div><p>図と 言葉で、ロイロの カードに 書こう。「まだ わからないこと」を 書いても いいよ。</p>
+     <div class="nav"><button class="btn sub" data-p="5">まとめを 見る</button><button class="btn" data-again>もう1セット</button></div>`;return}
+  if(Q.show||S.ok||S.shown)draw({...Q.fig,from:99});else $('#fig').innerHTML=!Q.can?`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--sub);text-align:center"><p>答えを えらぶと、図が 出るよ。</p></div>`:`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><button class="btn sub" data-fig style="flex:none;padding:0 26px">図を 見て 考える</button></div>`;
+  R.innerHTML=`${dots}<h2>${Q.q}</h2><div class="ch">${Q.ch.map((t,k)=>`<button data-c="${k}" ${S.ok||S.bad.includes(k)?'disabled':''} class="${S.ok&&k===Q.a?'ok':''}">${t}</button>`).join('')}</div>
+   ${S.ok?`<div class="live ok"><div><b>${S.log[i]==='o'?'せいかい！':'たしかめよう。'}</b> ${Q.why}</div></div><div class="nav"><button class="btn" data-nextq>${i===SET-1?'けっかを 見る':'つぎの問題'}</button></div>`
+     :S.bad.length?`<div class="live ng"><div><b>もう1回。</b> ${Q.hint}</div></div>`:''}`}
+
+function render(){
+  $('#tabs').innerHTML=[...PAGES.map(p=>p.tab),'問題'].map((t,i)=>`<button role="tab" data-p="${i}" aria-selected="${i===S.p}">${t}</button>`).join('');
+  S.p<N?page():quiz()}
+function go(p){S.p=p;S.ans=null;if(p<N){S.n=PAGES[p].n;S.d=PAGES[p].d;S.prev=99}else{S.i=0;newSet()}
+  try{history.replaceState(null,'','#'+(p<N?p+1:'mondai'))}catch(e){}
+  $('#right').scrollTop=0;render()}
+function answer(k){
+  if(S.p<N){const P=PAGES[S.p];S.ans=k;if(S.p===2)S.prev=3;return render()}
+  const Q=S.set[S.i],end=()=>{S.ok=true;S.log.push(S.bad.length?'t':'o');if(S.bad.length)S.miss.push(Q)};
+  if(k===Q.a)end();else{S.bad.push(k);S.shown=true;if(Q.ch.length===2)end()}render()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const D=b.dataset;
+  if(D.p)return go(+D.p);if(D.go)return go(S.p+ +D.go);if(D.c)return answer(+D.c);
+  if(D.n){S.n+=+D.n;return render()}
+  if(D.d){const P=PAGES[S.p];S.d=+D.d;S.n=Math.min(P.hi(S.d),Math.max(P.lo(S.d),S.n));S.prev=99;return render()}
+  if('fig' in D){S.shown=true;return render()}
+  if('nextq' in D){S.bad=[];S.ok=S.shown=false;if(S.i===SET-1)S.end=true;else S.i++;return render()}
+  if('again' in D)return go(N)});
+let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(render,120)});
+const hash=()=>{const h=location.hash.slice(1);go(h==='mondai'?N:Math.min(Math.max((+h||1)-1,0),N-1))};
+addEventListener('hashchange',hash);hash();
+</script>
+</body>
+</html>
